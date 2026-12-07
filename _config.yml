@@ -1,0 +1,15 @@
+title: "Per-Decision vs. Game-Wise Ranking: Training Better Game-Playing Engines"
+url: "https://aditipujar.github.io"
+baseurl: "/AppliedML26ProjectReport"
+
+permalink: pretty
+
+remote_theme: just-the-docs/just-the-docs
+plugins:
+  - jekyll-remote-theme
+
+aux_links:
+  "View code on GitHub":
+    - "https://github.com/bingyang1132/APPML-project-2026"
+
+# MathJax is loaded on every page via _includes/head_custom.html
