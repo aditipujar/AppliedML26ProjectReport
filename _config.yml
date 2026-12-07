@@ -4,6 +4,8 @@ baseurl: "/AppliedML26ProjectReport"
 
 permalink: pretty
 
+color_scheme: custom
+
 remote_theme: just-the-docs/just-the-docs
 plugins:
   - jekyll-remote-theme

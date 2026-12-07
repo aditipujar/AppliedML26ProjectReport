@@ -1,0 +1,8 @@
+// Start from Just the Docs' built-in dark scheme, then override.
+@import "./color_schemes/dark";
+
+$sidebar-color: #000000;          // pure black sidebar
+$body-background-color: #121212;  // page background
+$body-text-color: #e6e6e6;        // body text
+$body-heading-color: #ffffff;     // headings
+$link-color: #7db4ff;             // links (readable on black sidebar and #121212 page)
