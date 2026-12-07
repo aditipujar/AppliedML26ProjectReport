@@ -14,7 +14,20 @@ nav_order: 1
 
 ## Abstract
 
-<!-- TODO: write this section -->
+In order to evaluate the strength of value networks, simulating the models is typically the
+most used strategy, which is slow and computationally expensive. In this project we tested
+whether cheap offline metrics, which can be obtained without playing a game, can predict the
+performance of a model playing the board game Twilight Struggle. We evaluated each model for
+two different kinds of cheap metrics: classification based metrics (log-loss, AUC) and decision
+based metrics (per-move regret, agreement with a reference). We trained 50 different value
+networks using generated training data from baseline models for the game. We varied the
+models by differing the training recipe, architecture, seed value, and compared their cheap
+metrics against Elo ratings from a 67,500 game tournament between the models. We further
+evaluated cheap metrics as a potential identifier of strength of the models. From our research
+we were able to find that cheap metrics present some understanding for the model performance
+however they do not generalize well over network sizes and varying seeds. To decrease the
+compute time of evaluating a player it is also useful to explore reducing the time to simulate a
+game.
 
 ## Sections
 
