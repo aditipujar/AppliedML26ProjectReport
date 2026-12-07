@@ -38,6 +38,9 @@ reduce the time required to evaluate the performance of a model. Using offline â
 that are far faster and easier to compute, we aim to see if we can learn key insights about the
 models from these metrics.
 
+<img src="{{ '/assets/img/decision-pipeline.png' | relative_url }}" alt="Decision pipeline: position, candidate moves, outcomes, scores, choose" style="max-width:100%; height:auto;">
+
+Â 
 <!-- TODO: write this section 
 
 ## Problem & Motivation
