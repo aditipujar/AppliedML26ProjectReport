@@ -6,7 +6,7 @@ nav_order: 2
 
 # Introduction & Background
 
-<img src="{{ '/assets/img/twilight-struggle-board.png' | relative_url }}" alt="Twilight Struggle game board" style="max-width:100%; height:auto;">
+<img src="{{ '/assets/img/twilight-struggle-board.png' | relative_url }}" alt="Twilight Struggle game board" style="max-width:80%; height:auto;">
 
 In this project we aim to understand if we can use easy to obtain metrics to understand a
 model's true performance. Our models used in this project are designed to play the game
