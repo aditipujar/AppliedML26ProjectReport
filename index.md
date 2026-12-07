@@ -4,9 +4,7 @@ title: "Home"
 nav_order: 1
 ---
 
-# Title
-
-<!-- TODO: write this section -->
+# Same Offline Score, Different Real Strength: Can cheap metrics pick the strongest value network without playing?
 
 ## Team Members
 

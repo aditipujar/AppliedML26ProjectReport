@@ -1,4 +1,4 @@
-title: "Per-Decision vs. Game-Wise Ranking: Training Better Game-Playing Engines"
+title: "Same Offline Score, Different Real Strength: Can cheap metrics pick the strongest value network without playing?"
 url: "https://aditipujar.github.io"
 baseurl: "/AppliedML26ProjectReport"
 
