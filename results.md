@@ -6,7 +6,7 @@ nav_order: 6
 
 # Results
 
-The core takeaway is that both, classification-based and decision-based metrics fail to accurately order the strength of the players in differing scenarios. This is because each metric is a measure of a quantity correlated with, but is not the actual playing strength -
+The three key takeaways were that
 
 <ol>
 <li> <b>Accuracy metrics (log-loss and AUC) cannot reliably pick the strongest network.</b> Between data recipes their verdict flips depending on which held-out set they are computed on, and between the five networks of a single recipe they carry no signal at all.</li>
