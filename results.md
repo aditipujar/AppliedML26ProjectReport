@@ -54,44 +54,35 @@ The three key takeaways were that
 
 **Why the smaller networks were stronger.** The standard network's held-out log-loss starts rising again in its third epoch, meaning it is over-trained. When we trained the standard network for just 1 epoch it became about 40 Elo stronger than the 128×2 trained for 3 epochs, and training the 128×2 for 6 epochs instead of 3 cost it 33 Elo. So the earlier "smaller is better" result was really "less over-trained is better", and the played-out judge correctly followed this too.
 
-## Comparison of Approaches
+## Key Insights
 
-The table below summarises where each metric can and cannot be trusted. Which one to use depends on the choice being made.
+The core takeaway about why both types of offline metrics fail in differing scenarios is that
 
-| Choosing between | Classification metrics (held-out) | Per-move regret, network reference | Per-move regret, played-out judge |
-|---|---|---|---|
-| Data recipes of one network size | Only with the right held-out set (here the strong heuristic player's games), which we only knew by playing | Yes | Yes |
-| Networks of the same recipe | No | Weakly | Weakly |
-| Networks of different size or training length | Right direction, but underestimates the gap | Wrong for the narrower networks | Right direction, but overestimates the gap |
-
-In terms of cost, the classification metrics are the cheapest, at about a GPU-second per network. Per-move regret costs about a CPU core-minute per network after a one-time setup of around 10 core-hours, and the played-out judge adds a further 253 core-hours once, which is about eight 2,000 game comparisons. In other words the judge pays for itself if you need to compare more than around eight networks. Anything outside the ranges in the table, such as picking between the five seeds of one recipe, still has to be settled by playing games.
-
-There are also some limits to keep in mind. The 64×2, 32×2 and 6-epoch 128×2 results are single networks, so their intervals only include the luck of the games. The judge's within-recipe interval only just clears 0, and it already contains 0 if we halve the number of playouts. The judge also relies on the strong heuristic player finishing every playout, so it could inherit that player's mistakes. Finally, everything was measured in one game, with fully connected networks and a one-move look-ahead.
-
-### Key Insights
-
-Both types of offline metrics fail in some scenario because each measures a quantity that is correlated with, but is not, the actual playing strength.
+### The offline metrics measure quantities that can be correlated with, but are not, the actual playing strength.
 
 <ul>
-<li> <b>Classification based metrics measure the wrong kind of accuracy.</b> They quantify how well a network tells apart winning positions from losing ones, averaged over many positions from many games. During play, however, the choice is between candidates that lead to nearly the same position, so the differences that decide a move are tiny: the strongest networks lose only about 0.004 win probability per decision against the network reference, and the two best candidates differ by about 0.016 in the played-out judge. A network can be accurate on average and still order such near-ties badly, and which positions the held-out set contains decides which errors are counted at all.
+<li>Classification based metrics quantify how well a network can tell apart a winning position from a losing one. However, during gameplay, one is not faced with a choice between sharply tactical positions and sharply losing ones. Rather, the player is faced with a choice between almost equally weighted sibling moves that shift the winning probability by tiny amounts (the strongest networks lose as little as 0.004 win probability per decision against the network reference). Thus, telling apart good positions from bad ones does not correspond to successful gameplay.
 <figure style="margin:1.5rem 0; text-align:center;">
   <img src="{{ '/assets/img/insight-classification-fails.png' | relative_url }}" alt="Five runs of one recipe share an AUC of 0.9040 to 0.9045 but span 615 to 659 Elo, and log-loss correlates with Elo at +0.98 on strong heuristic games and -0.95 on weak heuristic games" style="max-width:100%; height:auto;">
   <figcaption style="font-style:italic; margin-top:0.5rem;">Classification based metrics fail: five networks of one recipe have almost the same AUC but differ by 44 Elo, and the correlation of log-loss with Elo between recipes flips sign depending on whose games the held-out set comes from</figcaption>
 </figure>
 </li>
-<li> <b>Per-move regret against the network reference measures agreement with other networks.</b> It scores a network by how often it chooses what the 15 reference networks would choose, and all 15 are standard 512×2 networks. This leans against narrower networks that learn nearly the same function but choose differently at some decisions. On the decisions where the 128×2 and the "Strong full" networks disagree, the network reference prefers the 128×2 choice only 38% of the time, while the played-out judge prefers it 52% of the time.
+
+<li>Per-decision regret against a reference network quantifies how similarly a value network plays to its reference. This means that it marks players lower when they play differently to the reference, even when their choices are no worse. Thus, different styles, even if winning, are penalised. All 15 networks of our reference are of the standard size, so the narrower networks are penalised: on the decisions where the 128×2 and the "Strong full" networks disagree, the network reference prefers the 128×2 choice only 38% of the time, while the played-out judge prefers it 52% of the time.
 <figure style="margin:1.5rem 0; text-align:center;">
   <img src="{{ '/assets/img/insight-reference-fails.png' | relative_url }}" alt="Elo gain of the 128x2, 64x2 and 32x2 networks over the standard 512x2, predicted by the network reference as slightly negative and measured as positive" style="max-width:100%; height:auto;">
   <figcaption style="font-style:italic; margin-top:0.5rem;">Per-move regret against the network reference fails across sizes: it predicts all three smaller networks to be no stronger than the standard size, while they measured clearly stronger</figcaption>
 </figure>
 </li>
-<li> <b>Per-move regret against the played-out judge is the only metric that ordered networks correctly across recipes and sizes.</b> It is as weak as the network reference among the seeds of one recipe, and it overestimates the gaps between sizes. The judge is also not the ground truth, since the strong heuristic player finishes every playout and it could inherit that player's mistakes. It is also not free to build, as it costs about 253 core-hours once, but after that every network is scored in under a minute, far cheaper than playing games.
+
+<li>This is why, ultimately, the only metric that accurately orders networks across data recipes and sizes is the per-decision regret computed against a played-out judge instead of a reference network. Like the network reference, however, it remains weak among the training seeds of one recipe, and it overestimates the gaps between sizes. The played-out judge is also only a loose stand-in for the ground truth, which remains actually playing out the games: the strong heuristic player finishes every playout, so the judge could inherit that player's mistakes. Moreover, this metric requires expensive game-play simulations (about 253 core-hours, once) and is therefore not cheap to build compared to the other two offline metrics, although every network is then scored in under a minute.
 <figure style="margin:1.5rem 0; text-align:center;">
   <img src="{{ '/assets/img/insight-judge-works.png' | relative_url }}" alt="Elo gain of the 128x2, 64x2 and 32x2 networks over the standard 512x2, predicted by the network reference and by the played-out judge, against the measured values" style="max-width:100%; height:auto;">
   <figcaption style="font-style:italic; margin-top:0.5rem;">Per-move regret against the played-out judge gets the direction right for all three smaller networks, although it overestimates the size of the gap</figcaption>
 </figure>
 </li>
 </ul>
+
 
 ---
 
