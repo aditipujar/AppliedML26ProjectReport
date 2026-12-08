@@ -32,4 +32,4 @@ Everything under pipeline/ was developed for this project, including the heurist
  Most of the repository code was written with an LLM coding assistant (Claude Code) under human direction and review. The team's research contributions include formulating the research question, designing the experiments, establishing the evaluation criteria and pre-registered analysis rules, resolving ambiguous game rules, validating the results against actual played games, and interpreting the findings. The team also prepared the presentation slides and figures.
 ---
 
-[← Previous]({{ '/future-work/' | relative_url }})
+[← Previous]({{ '/conclusion/' | relative_url }})

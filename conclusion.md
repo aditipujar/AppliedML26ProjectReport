@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Conclusion"
-nav_order: 7
+nav_order: 8
 ---
 
 # Conclusion
@@ -50,4 +50,4 @@ process, but you absolutely have to establish their reliability in the actual us
 
 ---
 
-[← Previous]({{ '/results/' | relative_url }}) | [Next →]({{ '/future-work/' | relative_url }})
+[← Previous]({{ '/continuation-and-future-directions/' | relative_url }}) | [Next →]({{ '/references/' | relative_url }})

@@ -86,4 +86,4 @@ The core takeaway about why both types of offline metrics fail in differing scen
 
 ---
 
-[← Previous]({{ '/modeling/' | relative_url }}) | [Next →]({{ '/conclusion/' | relative_url }})
+[← Previous]({{ '/modeling/' | relative_url }}) | [Next →]({{ '/continuation-and-future-directions/' | relative_url }})
