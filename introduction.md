@@ -44,6 +44,7 @@ models from these metrics.
   <img src="{{ '/assets/img/decision-pipeline.png' | relative_url }}" alt="Decision pipeline: position, candidate moves, outcomes, scores, choose" style="max-width:100%; height:auto;">
   <figcaption style="font-style:italic; margin-top:0.5rem;">General flow of value-network based predictor evaluating and choosing move with the highest p value</figcaption>
 </figure>
+
 ---
 
 [← Previous]({{ '/' | relative_url }}) | [Next →]({{ '/data/' | relative_url }})

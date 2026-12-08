@@ -35,6 +35,7 @@ On 19,681 recorded decisions, scored with per-move regret against the played-out
 </figure>
 
 This is an estimate, not a measurement. The calibration is extrapolated well beyond the networks it was fitted on, and it has overstated measured gains in the past (by 1.35 times at the median), which would put the gain at about +97 Elo. The next steps are to measure the true Elo of the mixture in 500 games against the "Strong full" networks, and to distil the mixture into a single network so that the gain does not cost 63 network readings per position.
+
 ---
 
 [← Previous]({{ '/results/' | relative_url }}) | [Next →]({{ '/conclusion/' | relative_url }})

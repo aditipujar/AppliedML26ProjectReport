@@ -30,6 +30,7 @@ Everything under pipeline/ was developed for this project, including the heurist
 
 ## Use of LLM Tools
  Most of the repository code was written with an LLM coding assistant (Claude Code) under human direction and review. The team's research contributions include formulating the research question, designing the experiments, establishing the evaluation criteria and pre-registered analysis rules, resolving ambiguous game rules, validating the results against actual played games, and interpreting the findings. The team also prepared the presentation slides and figures. LLM tools were also used for the scaffolding of the blog-report and formatting. Most of the content was synthesised and written by the team, excepting LLM aid for the Continuation and Future Work page.
+
 ---
 
 [← Previous]({{ '/conclusion/' | relative_url }})
