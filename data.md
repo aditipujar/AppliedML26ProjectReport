@@ -28,6 +28,9 @@ games, not positions, were held out of the training data set to create the held-
 with seeds divisible by 10 were held out of training.
 
 
+Note that there were three levels of gameplay - first, heuristic players played preliminary games, on which preliminary value functions were trained. Next, the self play of these preliminary value function models, combined with the heuristic game pools generated the training data for our final value function models to train on. The third set of games were played by these fully trained value functions in a tournament-like setting to score their Elo and determine their true strength.
+
+
 <!-- 
 ## Sources
 ## Acquisition Method

@@ -59,7 +59,6 @@ These differences matter when evaluating model performance, especially when comp
 classification-based metrics across different held-out datasets.
 
 
-<!-- TODO: write this section -->
 
 ---
 
