@@ -17,8 +17,6 @@ Therefore, we need to train different players (corresponding to various learned 
   <figcaption style="font-style:italic; margin-top:0.5rem;">Overview of the overall experimental workflow</figcaption>
 </figure>
 
-Note that there were three levels of gameplay - first, heuristic players played preliminary games, on which preliminary value functions were trained. Next, the self play of these preliminary value function models, combined with the heuristic game pools generated the training data for our final value function models to train on. The third set of games were played by these fully trained value functions in a tournament-like setting to score their Elo and determine their true strength.
-
 ## Value function models 
 Our value functions were modelled by MLPs that differ in the data recipes they were trained on, and in their size/structure:
 <ol>
@@ -29,15 +27,21 @@ Our value functions were modelled by MLPs that differ in the data recipes they w
 <img src="{{ '/assets/img/network-setup.png' | relative_url }}" alt="Overview of the 50 networks: 40 from training data and seeds, 10 from network size variations, compared by offline metrics against Elo" style="max-width:100%; height:auto;">
 
 ### Training Method 
+The networks use GELU activation functions and are fully connected but with 0.3 dropout. They are trained to minimise binary cross-entropy, with AdamW as the optimizer and peak learning rate 1e-3, with batch size of 2,048.
 
-The networks use GELU activation functions and are fully connected but with 0.3 dropout. They are trained to minimise binary cross-entropy, with AdamW as the optimizer and peak learning rate 1e-3, with batch size of 2048.
-
-Each network is trained for 3 epochs and retains those checkpoints that minimise log-loss error on the held-out validation datasets. This helps us to correct against overfitting the networks.
-
-### Online Metric: 
+Each network is trained for 3 epochs and retains those checkpoints that minimise log-loss error on the held-out validation datasets. This helps us to correct against overfitting the networks. Each seed corresponds to differing initial weights, mini-batch order and dropout
 
 ## Offline Metric Definitions
 We define two types of metrics, 
+<ol>
+<li>  </li>
+</i></li>
+</ol>
+
+
+## Online Metric: Determining True Strength of a Value Function
+
+<img src="{{ '/assets/img/elo-by-recipe.png' | relative_url }}" alt="Elo of value networks by training data recipe, relative to the strong heuristic player" style="max-width:100%; height:auto;">
 
 ## Correlation Coefficients as a Measure of Metric Accuracy
 
