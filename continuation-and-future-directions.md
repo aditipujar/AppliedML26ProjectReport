@@ -6,13 +6,20 @@ nav_order: 7
 
 # Continuation and Future Directions
 
-Our results show that a cheap metric can only be trusted inside the range where it has been checked against games, and setting or re-checking that range takes games. Two directions follow from this: making playing cheaper, and building better players. This page describes where we stand on each, starting with the work we have already done.
+The played-out judge, a stand-in for actual gameplay, was the only metric with meaningful results across data recipes and network sizes. A cheap metric can only be trusted inside the range where it has been checked against games, and setting or re-checking that range takes games. As a result, one of the directions for future work is inevitably to make the game-playing faster.
 
 ## Making the game engine faster
 
-Playing is the bottleneck of the whole evaluation, so we first worked on making it cheaper. Three engine changes make copying a game state, which the player does about 22 times per decision, cheap; no rule and no random draw changes. On 15 recorded games replayed on both engines, a game took 289 CPU-seconds before and 27 after (10.9 times faster), and every check found identical games. The 67,500-game tournament took 478 minutes on 110 processes; before the change it would have taken about 3.6 days (extrapolated, not measured).
+Playing is the bottleneck of the whole evaluation, so we worked on making it cheaper. Three engine changes make copying a game state, which the player does about 22 times per decision, cheap; no rule and no random draw changes. On 15 recorded games replayed on both engines, a game took 289 CPU-seconds before and 27 after (10.9 times faster), and every check found identical games. The 67,500-game tournament took 478 minutes on 110 processes; before the change it would have taken about 3.6 days (extrapolated, not measured).
 
 The engine is still most of the CPU time, so a compiled engine would pay off if it could reproduce every stored game exactly.
+
+<figure style="margin:1.5rem 0; text-align:center;">
+  <img src="{{ '/assets/img/engine-speedup.svg' | relative_url }}" alt="Bar chart of CPU-seconds per game before and after the engine speed-up: 289 against 27, 10.9 times faster" style="max-width:100%; height:auto;">
+  <figcaption style="font-style:italic; margin-top:0.5rem;">CPU-seconds per game on 15 recorded games replayed on both engines: the faster engine plays identical games 10.9 times faster</figcaption>
+</figure>
+
+The other option is to train better value functions, so that the networks we start with are already stronger and fewer of them have to be compared by playing.
 
 ## Improving gameplay: a Mixture of Experts
 
