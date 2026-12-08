@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="640" viewBox="0 0 1700 640" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.18"/></filter>
+  </defs>
+  <rect width="1700" height="640" fill="#ffffff"/>
+  <g stroke="#475569" stroke-width="4" fill="none" marker-end="url(#a)">
+    <path d="M270,320 H330"/>
+    <path d="M570,320 H630"/>
+    <path d="M870,320 C930,320 920,170 968,170"/>
+    <path d="M870,320 C930,320 920,470 968,470"/>
+    <path d="M1272,170 C1330,170 1320,320 1370,320"/>
+    <path d="M1272,470 C1330,470 1320,320 1370,320"/>
+  </g>
+  <g filter="url(#s)" text-anchor="middle" fill="#fff">
+    <rect x="40" y="255" width="230" height="130" rx="22" fill="#15803d"/>
+    <text x="155" y="330" font-size="30" font-weight="700">Preliminary</text>
+    <text x="155" y="330" font-size="30" font-weight="700" dy="36">games</text>
+
+    <rect x="340" y="255" width="230" height="130" rx="22" fill="#1d4ed8"/>
+    <text x="455" y="313" font-size="46" font-weight="800">8</text>
+    <text x="455" y="313" font-size="28" font-weight="700" dy="42">data recipes</text>
+
+    <rect x="640" y="255" width="230" height="130" rx="22" fill="#c2410c"/>
+    <text x="755" y="313" font-size="46" font-weight="800">50</text>
+    <text x="755" y="313" font-size="24" font-weight="700" dy="42">networks trained</text>
+
+    <rect x="980" y="105" width="292" height="130" rx="22" fill="#1e293b"/>
+    <text x="1126" y="162" font-size="30" font-weight="700">Tournament</text>
+    <text x="1126" y="162" font-size="26" fill="#cbd5e1" dy="40">to decide Elo</text>
+
+    <rect x="980" y="360" width="292" height="220" rx="22" fill="#1e293b"/>
+    <text x="1126" y="408" font-size="30" font-weight="700">Offline metrics</text>
+    <rect x="1004" y="430" width="244" height="58" rx="29" fill="#334155"/>
+    <text x="1126" y="467" font-size="20" font-weight="600">Classification-based</text>
+    <rect x="1004" y="504" width="244" height="58" rx="29" fill="#334155"/>
+    <text x="1126" y="541" font-size="20" font-weight="600">Decision-ranking-based</text>
+
+    <rect x="1380" y="230" width="300" height="180" rx="22" fill="#be123c"/>
+    <text x="1530" y="290" font-size="25" font-weight="700">Correlation</text>
+    <text x="1530" y="290" font-size="25" font-weight="700" dy="36">coefficients between</text>
+    <text x="1530" y="290" font-size="25" font-weight="700" dy="72">Elo and metric</text>
+  </g>
+</svg>

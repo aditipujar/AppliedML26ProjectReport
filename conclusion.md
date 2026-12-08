@@ -36,18 +36,6 @@ generalizability of these results.
 Ultimately this project shows the value of matching your ML evaluation metrics to the
 actual downstream use case. Cheap offline metrics can be very useful in the model selection
 process, but you absolutely have to establish their reliability in the actual use case.
-## Summary
-
-<!-- TODO: write this section -->
-
-## Lessons Learned
-
-<!-- TODO: write this section -->
-
-## Future Work
-
-<!-- TODO: write this section -->
-
 ---
 
 [← Previous]({{ '/continuation-and-future-directions/' | relative_url }}) | [Next →]({{ '/references/' | relative_url }})
