@@ -1,4 +1,3 @@
-
 ---
 layout: default
 title: "Experimental Design"
@@ -88,5 +87,6 @@ We compute the correlation at two levels, since they answer different practical 
 </ol>
 
 As the Elo is a noisy score with bootstrapped 95% intervals, the correlation coefficients  inherit the noise and are calculated for the average Elo, as well as the confidence interval bounds. We only consider a metric to show a signal when the lower end of its confidence interval is also above 0. Having thus quantified metric utility, we can now compare the performance of each metric when it comes to predicting player strength.  
+
 ---
 [← Previous]({{ '/preprocessing/' | relative_url }}) | [Next →]({{ '/results/' | relative_url }})
