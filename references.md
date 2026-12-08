@@ -8,7 +8,15 @@ nav_order: 8
 
 ## References
 
-<!-- TODO: write this section -->
+<ol>
+<li> Bradley, Terry. Rank analysis of incomplete block designs: I. The method of paired comparisons. <i>Biometrika</i> 39, 1952.</li>
+<li> Elo. <i>The Rating of Chessplayers, Past and Present.</i> Arco, 1978.</li>
+<li> Efron, Tibshirani. <i>An Introduction to the Bootstrap.</i> Chapman &amp; Hall, 1993.</li>
+<li> Lambert, Amos, Yadan, Calandra. <a href="https://arxiv.org/abs/2002.04523">Objective Mismatch in Model-based Reinforcement Learning</a>. L4DC 2020.</li>
+<li> Irpan et al. <a href="https://arxiv.org/abs/1906.01624">Off-Policy Evaluation via Off-Policy Classification</a>. NeurIPS 2019.</li>
+<li> Paine et al. <a href="https://arxiv.org/abs/2007.09055">Hyperparameter Selection for Offline Reinforcement Learning</a>. 2020.</li>
+<li> Burges et al. <a href="https://doi.org/10.1145/1102351.1102363">Learning to Rank Using Gradient Descent</a> (RankNet). ICML 2005.</li>
+</ol>
 
 ## Project Repository
 
