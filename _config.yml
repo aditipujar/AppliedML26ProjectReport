@@ -9,6 +9,7 @@ exclude:
   - README.md
   - CLAUDE.md
   - mixture_of_experts_report.md
+  - report-draft.md
   - Gemfile
   - Gemfile.lock
   - node_modules
