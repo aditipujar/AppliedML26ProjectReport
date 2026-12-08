@@ -28,13 +28,12 @@ against other models and track its win percentage. However this takes not only t
 lots of computing. In our setup 2,000 games can cost nearly 31 CPU core-hours between two
 networks. This struggle is common to reinforcement learning in general. Comparing models in a
 real environment can be costly and impractical, motivating methods that rank or select policies
-using only logged data (Irpan et al and Paine et al.). However using these quicker ways to show
+using only logged data (Irpan et al. and Paine et al.). However using these quicker ways to show
 performance do come with an accuracy risk as Lambert et al. highlights, the likelihood of a
 model’s one step predictions is not always correlated with its control performance. The work
-done here inspired our project as previous work on modeling Twilgitt Struggle has focused on
+done here inspired our project as previous work on modeling Twilght Struggle has focused on
 the creation of models and their performance. Instead we decided to look at how we could
-reduce the time required to evaluate the performance of a model. Using offline “cheap metrics,
-”
+reduce the time required to evaluate the performance of a model. Using offline “cheap metrics",
 that are far faster and easier to compute, we aim to see if we can learn key insights about the
 models from these metrics.
 
@@ -45,13 +44,10 @@ models from these metrics.
 
  
 <!-- TODO: write this section 
-
 ## Problem & Motivation
 ## Related Work
 ## Approach Overview
-## Contributions
-
--->
+## Contributions -->
 ---
 
 [← Previous]({{ '/' | relative_url }}) | [Next →]({{ '/data/' | relative_url }})

@@ -21,8 +21,8 @@ often lost games by triggering immediate loss conditions. Additionally the self-
 in a full and light look-ahead version. As the players which generated the training data differed in
 quality, the data also differed in quality, allowing for tunability in the strength of our models given
 the data they were trained on.
-To measure the classification based “cheap metrics,
-” we needed a held out dataset to
+
+To measure the classification based “cheap metrics”, we needed a held out dataset to
 test on. As positions from the same game are correlated in order to prevent data leakage,
 games, not positions, were held out of the training data set to create the held-out set. Games
 with seeds divisible by 10 were held out of training.

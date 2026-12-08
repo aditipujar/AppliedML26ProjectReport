@@ -4,17 +4,21 @@ title: "Learning / Modelling"
 nav_order: 5
 ---
 
-# Learning / Modelling
+# Experimental Design: Learning and Evaluation 
+
+Our experiments do not follow the standard procedure of train, validate and then test, as we are  
 
 ## Models & Rationale
 
+Our value functions were modelled by MLPs, 
+
 <img src="{{ '/assets/img/network-setup.png' | relative_url }}" alt="Overview of the 50 networks: 40 from training data and seeds, 10 from network size variations, compared by offline metrics against Elo" style="max-width:100%; height:auto;">
 
-<!-- TODO: write this section -->
+
 
 ## Training Method (Validation & Hyperparameter Selection)
 
-<!-- TODO: write this section -->
+
 
 ## Other Design Choices
 
