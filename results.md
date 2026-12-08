@@ -33,7 +33,22 @@ The three key takeaways were that
 
 **Decision ranking based metrics.** Per-move regret against the network reference reaches +0.95 between recipes, which is about as good as the best held-out metric but without having to choose a held-out set. Within recipes it is the only metric with a usable signal, at +0.57 [+0.12, +0.82], and it orders 64% of same-recipe pairs correctly. On the 30 networks outside the two weak heuristic recipes it beat four-set log-loss by +0.96 [+0.47, +1.28] and four-set AUC by +0.26 [+0.06, +0.41] in correlation, which was the pre-registered test of whether it is "clearly better".
 
+<figure style="margin:1.5rem 0; text-align:center;">
+  <img src="{{ '/assets/img/fig1_between_recipes.png' | relative_url }}" alt="Three scatter plots of Elo against held-out log-loss on strong and weak heuristic games and per-move regret, between recipes" style="max-width:100%; height:auto;">
+  <figcaption style="font-style:italic; margin-top:0.5rem;">Figure 1: Between recipes, held-out log-loss ranks the recipes correctly or backwards depending on whose games it is computed on, while per-move regret ranks them correctly. Small marks are the 40 standard-size networks and large marks are recipe means.</figcaption>
+</figure>
+
+<figure style="margin:1.5rem 0; text-align:center;">
+  <img src="{{ '/assets/img/fig2_within_recipes.png' | relative_url }}" alt="Scatter plots of metric against Elo within recipes for log-loss and per-move regret" style="max-width:100%; height:auto;">
+  <figcaption style="font-style:italic; margin-top:0.5rem;">Figure 2: Among the five networks of one recipe, held-out log-loss shows no relationship with Elo, while per-move regret follows playing strength. Each point is one network after subtracting its recipe's mean.</figcaption>
+</figure>
+
 **Changing the network size.** We then tested whether each metric could predict the strength of networks that differ in size instead of data. The predictions were written down before any of those games were analysed. All three smaller networks (128×2, 64×2 and 32×2) turned out to be stronger than the standard size, by about 37 Elo on average. Per-move regret against the network reference predicted all three to be weaker, while log-loss got the direction right but only predicted about a third of the gap. Neither metric could be trusted on the larger residual network, whose measured difference was not clearly different from 0.
+
+<figure style="margin:1.5rem 0; text-align:center;">
+  <img src="{{ '/assets/img/fig3_network_size.png' | relative_url }}" alt="Predicted and measured Elo differences for networks of other sizes relative to the standard size" style="max-width:100%; height:auto;">
+  <figcaption style="font-style:italic; margin-top:0.5rem;">Figure 3: Elo difference of networks of other sizes to the standard-size networks, measured in games against the predictions of held-out log-loss and per-move regret (network reference). Both metrics underestimate the smaller networks, and regret gets the direction wrong.</figcaption>
+</figure>
 
 **The played-out judge.** Replacing the network reference with the played-out judge gave +0.98 [+0.81, +0.98] between recipes and +0.58 [+0.03, +0.74] within recipes, level with the network reference. For the other sizes it predicted the right direction for all three smaller networks, where the network reference got two wrong and could not decide the third. However, it overestimates the gaps, predicting +58 Elo for the 128×2 against a measured +24.
 
@@ -52,23 +67,6 @@ The table below summarises where each metric can and cannot be trusted. Which on
 In terms of cost, the classification metrics are the cheapest, at about a GPU-second per network. Per-move regret costs about a CPU core-minute per network after a one-time setup of around 10 core-hours, and the played-out judge adds a further 253 core-hours once, which is about eight 2,000 game comparisons. In other words the judge pays for itself if you need to compare more than around eight networks. Anything outside the ranges in the table, such as picking between the five seeds of one recipe, still has to be settled by playing games.
 
 There are also some limits to keep in mind. The 64×2, 32×2 and 6-epoch 128×2 results are single networks, so their intervals only include the luck of the games. The judge's within-recipe interval only just clears 0, and it already contains 0 if we halve the number of playouts. The judge also relies on the strong heuristic player finishing every playout, so it could inherit that player's mistakes. Finally, everything was measured in one game, with fully connected networks and a one-move look-ahead.
-
-## Figures
-
-<figure style="margin:1.5rem 0; text-align:center;">
-  <img src="{{ '/assets/img/fig1_between_recipes.png' | relative_url }}" alt="Three scatter plots of Elo against held-out log-loss on strong and weak heuristic games and per-move regret, between recipes" style="max-width:100%; height:auto;">
-  <figcaption style="font-style:italic; margin-top:0.5rem;">Figure 1: Between recipes, held-out log-loss ranks the recipes correctly or backwards depending on whose games it is computed on, while per-move regret ranks them correctly. Small marks are the 40 standard-size networks and large marks are recipe means.</figcaption>
-</figure>
-
-<figure style="margin:1.5rem 0; text-align:center;">
-  <img src="{{ '/assets/img/fig2_within_recipes.png' | relative_url }}" alt="Scatter plots of metric against Elo within recipes for log-loss and per-move regret" style="max-width:100%; height:auto;">
-  <figcaption style="font-style:italic; margin-top:0.5rem;">Figure 2: Among the five networks of one recipe, held-out log-loss shows no relationship with Elo, while per-move regret follows playing strength. Each point is one network after subtracting its recipe's mean.</figcaption>
-</figure>
-
-<figure style="margin:1.5rem 0; text-align:center;">
-  <img src="{{ '/assets/img/fig3_network_size.png' | relative_url }}" alt="Predicted and measured Elo differences for networks of other sizes relative to the standard size" style="max-width:100%; height:auto;">
-  <figcaption style="font-style:italic; margin-top:0.5rem;">Figure 3: Elo difference of networks of other sizes to the standard-size networks, measured in games against the predictions of held-out log-loss and per-move regret (network reference). Both metrics underestimate the smaller networks, and regret gets the direction wrong.</figcaption>
-</figure>
 
 ---
 
