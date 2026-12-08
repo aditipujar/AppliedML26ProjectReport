@@ -1,16 +1,24 @@
 ---
 layout: default
-title: "Learning / Modelling"
+title: "Experimental Design"
 nav_order: 5
 ---
 
 # Experimental Design: Learning and Evaluation 
 
-Our experiments do not follow the standard procedure of train, validate and then test, as there is no "ground truth""
+Our experiments do not follow the standard procedure of train $\rightarrow $ validate $\rightarrow$ test, as there is no "ground truth" that we want to model in a supervised manner. Instead, the principal question we want to answer is: 
+### Can cheap offline metrics effectively predict real time playing strength?
+
+The various components of our experimental workflow are represented in the following schematic diagram, and explained more fully below - 
+
+
 
 ## Models & Rationale
+Our value functions were modelled by MLPs that differ in the data recipes they were trained on, and in their size/structure:
+<ol>
+<li> training data recipe </li>
+<li>
 
-Our value functions were modelled by MLPs, 
 
 <img src="{{ '/assets/img/network-setup.png' | relative_url }}" alt="Overview of the 50 networks: 40 from training data and seeds, 10 from network size variations, compared by offline metrics against Elo" style="max-width:100%; height:auto;">
 
