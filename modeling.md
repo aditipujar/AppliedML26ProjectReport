@@ -24,7 +24,10 @@ Our value functions were modelled by MLPs that differ in the data recipes they w
 <li>  <b>Sizes of networks </b> The standard size was taken to be two hidden layers of 512 units. 5 seeds for each corresponded to 40 total networks of the standard size. In addition to this, 10 smaller networks were also trained. </li>
 </ol>
 
-<img src="{{ '/assets/img/network-setup.png' | relative_url }}" alt="Overview of the 50 networks: 40 from training data and seeds, 10 from network size variations, compared by offline metrics against Elo" style="max-width:100%; height:auto;">
+<figure style="margin:1.5rem 0; text-align:center;">
+  <img src="{{ '/assets/img/network-setup.png' | relative_url }}" alt="Overview of the 50 networks: 40 from training data and seeds, 10 from network size variations, compared by offline metrics against Elo" style="max-width:100%; height:auto;">
+  <figcaption style="font-style:italic; margin-top:0.5rem;">The 50 value networks: 40 from eight data recipes with five seeds each, and 10 from alternative network sizes</figcaption>
+</figure>
 
 ### Training Method 
 The networks use GELU activation functions and are fully connected but with 0.3 dropout. They are trained to minimise binary cross-entropy, with AdamW as the optimizer and peak learning rate 1e-3, with batch size of 2,048. The validation is done against <i> held-out sets, </i>, i.e. positions from games not used for training, with known results.
@@ -39,7 +42,10 @@ We define two types of cheap metrics, both of which can be computed for a traine
 
 Both types are cheap. A classification metric takes about a second on a GPU, and per-move regret about a minute on one CPU core, compared to roughly 31 core-hours for a 2,000 game comparison between two networks.
 
-<img src="{{ '/assets/img/offline-metrics.png' | relative_url }}" alt="Classification based metrics (log-loss, AUC) and the decision based metric (per-move regret) illustrated" style="max-width:60%; height:auto;">
+<figure style="margin:1.5rem 0; text-align:center;">
+  <img src="{{ '/assets/img/offline-metrics.png' | relative_url }}" alt="Classification based metrics (log-loss, AUC) and the decision based metric (per-move regret) illustrated" style="max-width:100%; height:auto;">
+  <figcaption style="font-style:italic; margin-top:0.5rem;">The two types of offline metrics: classification based metrics score predicted win probabilities, and the decision based metric scores the move a network chooses</figcaption>
+</figure>
 
 ## Online Metric: Determining True Strength of a Value Function
 

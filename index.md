@@ -10,6 +10,7 @@ nav_order: 1
 
 <div style="background:#ffffff; border-radius:8px; padding:12px; text-align:center;">
   <img src="{{ '/assets/img/team.png' | relative_url }}" alt="Team members: Bingyang Liu, Nicholas Watanabe, Daniel DuBose, Aditi Pujar" style="max-width:100%; height:auto;">
+  <div style="font-style:italic; margin-top:0.5rem; color:#1e293b;">Our team: Bingyang Liu, Nicholas Watanabe, Daniel DuBose and Aditi Pujar</div>
 </div>
 
 ## Abstract
