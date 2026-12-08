@@ -4,6 +4,16 @@ baseurl: "/AppliedML26ProjectReport"
 
 permalink: pretty
 
+# Files that stay in the repository but are not built into pages of the site
+exclude:
+  - README.md
+  - CLAUDE.md
+  - mixture_of_experts_report.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+
 color_scheme: custom
 
 remote_theme: just-the-docs/just-the-docs
