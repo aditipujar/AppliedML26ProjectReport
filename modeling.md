@@ -41,7 +41,10 @@ We define two types of metrics,
 
 ## Online Metric: Determining True Strength of a Value Function
 
-<img src="{{ '/assets/img/elo-by-recipe.png' | relative_url }}" alt="Elo of value networks by training data recipe, relative to the strong heuristic player" style="max-width:100%; height:auto;">
+<figure style="margin:1.5rem 0; text-align:center;">
+  <img src="{{ '/assets/img/elo-by-recipe.png' | relative_url }}" alt="Elo of value networks by training data recipe, relative to the strong heuristic player" style="max-width:100%; height:auto;">
+  <figcaption style="font-style:italic; margin-top:0.5rem;">Elo ratings of networks by training data recipe</figcaption>
+</figure>
 
 ## Correlation Coefficients as a Measure of Metric Accuracy
 
