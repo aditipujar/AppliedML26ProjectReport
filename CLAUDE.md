@@ -495,3 +495,80 @@ a minute per standard-size network).
 `third_party/ts-env` (the engine) and `third_party/ts-eval` (earlier value networks and players) are public, MIT
 licensed, and were written by Bingyang before this course. Pipeline files ported from ts-eval name their origin in
 their docstrings.
+
+---
+
+# Working on the blog-report (this repository)
+
+Everything above is the project summary (copied from the code repository's README). This repository,
+`AppliedML26ProjectReport`, is the **Jekyll blog-report** built from it and published with GitHub Pages
+(remote `aditipujar/AppliedML26ProjectReport`, branch `main`). The code and results live in a separate repository,
+`../APPML-project-2026` (sibling folder); it contains no engine images, only `results/final/figures/fig1-3`.
+
+## Site structure
+
+Jekyll with the `just-the-docs` remote theme (`_config.yml`, `permalink: pretty`, MathJax loaded from
+`_includes/head_custom.html`). Each page is a Markdown file in the repo root; the sidebar order comes from
+`nav_order` in the front matter, and the Previous / Next links at the bottom of every page are written by hand with
+`{{ '/page/' | relative_url }}`.
+
+| nav_order | File | Title |
+|---|---|---|
+| 1 | `index.md` | Home |
+| 2 | `introduction.md` | Introduction & Background |
+| 3 | `data.md` | Data Collection & Description |
+| 4 | `preprocessing.md` | Data Pre-processing & Exploration |
+| 5 | `modeling.md` | Experimental Design |
+| 6 | `results.md` | Results (Key Findings, Key Insights) |
+| 7 | `continuation-and-future-directions.md` | Continuation and Future Directions (engine speed-up, then Mixture of Experts) |
+| 8 | `conclusion.md` | Conclusion (should summarise everything; still to be built up) |
+| 9 | `references.md` | References & Links |
+
+If a page is added, renamed or reordered: update `nav_order` and the Previous / Next links of its neighbours.
+
+`_config.yml` has an `exclude:` list so that `README.md`, `CLAUDE.md`, `mixture_of_experts_report.md` and
+`report-draft.md` stay in the repo but are not built as pages. Any new working file in the root that is not a page
+must be added there. (Setting `exclude:` replaces Jekyll's defaults, which is why `Gemfile`, `Gemfile.lock`,
+`node_modules` and `vendor` are listed.)
+
+## Source material
+
+- `CLAUDE.md` (above) and `../APPML-project-2026/README.md`: the numbers. Every number should come from there.
+- `report-draft.md`: fuller report draft. For the **engine speed-up** wording, use its phrasing (section 8a), not the README.
+- `mixture_of_experts_report.md` and `partC_figure.png`: the Mixture of Experts (MoE) results and figure.
+- `writing_sample.rtf`: samples of the author's writing style.
+
+## Writing style and preferences
+
+- Match the author's style: a lead-in sentence ending "is that" or "is -", a `###` heading that states the claim, then
+  HTML `<ul>` / `<ol>` lists with `<b>` lead-ins; " - " dashes; "Thus," / "However," connectives; first-person plural.
+- When the author supplies their own text, **keep their phrasing** and only polish language and fix accuracy; do not
+  rewrite it wholesale. Flag any factual correction in the reply instead of silently changing meaning.
+- Keep claims accurate to the evidence. Known traps: the played-out judge is weak within recipes (only as good as the
+  network reference) and overestimates size gaps; the 0.004 figure is the strongest networks' per-move regret against
+  the network reference; the MoE gain is an estimate extrapolated through the regret-to-Elo calibration, not a
+  measured Elo; the MoE result is about per-move regret, not log-loss.
+- Be concise on the MoE section (the author asked for it to be short).
+
+## Formatting conventions and gotchas
+
+- **Never put a text line directly above a `---` rule.** Markdown (kramdown) turns it into a heading, so the last
+  paragraph renders large and bold. Always leave a truly empty line before the closing `---`. This has happened
+  repeatedly; check the last lines of any page after editing.
+- Figures use this pattern (copy an existing one): `<figure style="margin:1.5rem 0; text-align:center;"><img src="{{ '/assets/img/NAME' | relative_url }}" alt="..." style="max-width:100%; height:auto;"><figcaption style="font-style:italic; margin-top:0.5rem;">...</figcaption></figure>`. Images live in `assets/img/`.
+- Markdown is not processed inside HTML blocks (`<ol>`, `<li>`), so tables inside list items are written as HTML
+  `<table>` (with a `<caption style="caption-side:bottom; ...">`); elsewhere markdown pipe tables are fine.
+- Math: `$...$` with MathJax. Never put a bare `%` inside math (it is a LaTeX comment); write percentages as text.
+- No matplotlib is installed. Charts have been drawn as hand-written SVG (`assets/img/engine-speedup.svg`); preview
+  an SVG with `qlmanage -t -s 1000 -o <dir> file.svg` and read the PNG it writes. Use the `dataviz` skill for charts.
+- Do not build or serve the site unless asked; rendering has not been checked locally.
+
+## Git workflow
+
+- Only commit or push when the author asks. They usually say "commit and push" after reviewing.
+- **Stage files by name** (`git add file1 file2`), not `git add -A` or `git commit -a`: the author often has
+  uncommitted edits of their own in other files, and `commit -a` once pushed one by accident. Check `git status`
+  and `git diff` first, and mention any of the author's changes that are included.
+- Commit messages end with the `Co-Authored-By: Claude ...` line given in the session's attribution reminder.
+- The author edits files directly while a session is running; re-read a file before editing it, and treat on-disk
+  changes as deliberate.
