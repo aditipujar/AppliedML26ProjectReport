@@ -6,7 +6,7 @@ nav_order: 5
 
 # Experimental Design: Learning and Evaluation 
 
-Our experiments do not follow the standard procedure of train, validate and then test, as we are  
+Our experiments do not follow the standard procedure of train, validate and then test, as there is no "ground truth""
 
 ## Models & Rationale
 
