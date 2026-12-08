@@ -27,31 +27,25 @@ Our value functions were modelled by MLPs that differ in the data recipes they w
 <img src="{{ '/assets/img/network-setup.png' | relative_url }}" alt="Overview of the 50 networks: 40 from training data and seeds, 10 from network size variations, compared by offline metrics against Elo" style="max-width:100%; height:auto;">
 
 ### Training Method 
-The networks use GELU activation functions and are fully connected but with 0.3 dropout. They are trained to minimise binary cross-entropy, with AdamW as the optimizer and peak learning rate 1e-3, with batch size of 2,048.
-
-Each network is trained for 3 epochs and retains those checkpoints that minimise log-loss error on the held-out validation datasets. This helps us to correct against overfitting the networks. Each seed corresponds to differing initial weights, mini-batch order and dropout
+The networks use GELU activation functions and are fully connected but with 0.3 dropout. They are trained to minimise binary cross-entropy, with AdamW as the optimizer and peak learning rate 1e-3, with batch size of 2,048. The validation is done against <i> held-out sets, </i>, i.e. positions from games not used for training, with known results.
+Each network is trained for 3 epochs and retains those checkpoints that minimise log-loss error on the held-out datasets. This helps us to correct against overfitting the networks. Each seed corresponds to differing initial weights, mini-batch order and dropout
 
 ## Offline Metric Definitions
-We compute two kinds of cheap metrics for every network, without playing a single game:
-
+We define two types of cheap metrics, both of which can be computed for a trained network without having it play any games:
 <ol>
-<li> <b>Classification-based (are the predictions accurate?)</b> We score the network's win probabilities on <i>held-out sets</i>: positions from games not used for training, with known results. <b>Log-loss</b> is the average of $-\log p$, where $p$ is the probability the network gave to the actual result (lower is better), and <b>AUC</b> is the probability that a random won position is scored higher than a random lost one (higher is better). We also computed the Brier score and calibration error. There are four held-out sets, one per training pool (about 640,000 positions in total), so a choice of <i>whose games</i> to evaluate on is built into this kind of metric.</li>
-<li> <b>Decision-ranking-based (are the chosen moves right?)</b> We take 20,000 decisions from recorded games between strong value networks. At each, the network picks among its candidate moves, and a <i>reference</i> says how good each candidate is. <b>Per-move regret</b> is the reference's value of its best candidate minus its value of the candidate the network chose, averaged over decisions (in win probability; lower is better). We use two references:
-  <ul>
-  <li> the <b>network reference</b>: the average reading of 15 networks from the three strongest data recipes (the tested network is left out);</li>
-  <li> the <b>played-out judge</b>: every candidate is played to the end of the game 32 times with the strong heuristic player on both sides, re-dealing hidden information and reseeding dice each time, so it uses no value network.</li>
-  </ul></li>
+<li> <b>Classification based metrics:</b> These treat the network as an ordinary classifier and check how well its predicted win probabilities match what actually happened in games that were held out of training. We use log-loss, the average of $-\log p$ where $p$ is the probability the network assigned to the true outcome (lower is better), and AUC, the chance that a randomly picked winning position gets a higher score than a randomly picked losing one (higher is better). Brier score and calibration error were also computed. Since the held-out games come from a particular player, we built four held-out sets, one for each pool of training games, giving roughly 640,000 positions in total. Which of these sets to evaluate on is therefore a choice that comes with this type of metric.</li>
+<li> <b>Decision ranking based metrics:</b> These look at the choices a network makes rather than at its probabilities. We collected 20,000 decisions from games between strong networks, and at each one scored every candidate move with a "reference". The <i>per-move regret</i> of a network is how much worse (in win probability) its chosen candidate is than the best candidate according to the reference, averaged over all decisions, so lower is better. We used two references. The first, the <i>network reference</i>, is the averaged opinion of 15 networks trained on the three strongest data recipes, excluding the network being tested. The second, the <i>played-out judge</i>, does not use any network at all: each candidate is played out to the end of the game 32 times by the strong heuristic player, with the hidden cards and dice resampled each time, and its value is the fraction of those playouts that are won.</li>
 </ol>
 
-Per network, a held-out metric takes about one GPU-second and per-move regret about one CPU core-minute, versus about 31 CPU core-hours for a 2,000-game comparison.
+Both types are cheap. A classification metric takes about a second on a GPU, and per-move regret about a minute on one CPU core, compared to roughly 31 core-hours for a 2,000 game comparison between two networks.
 
 ## Online Metric: Determining True Strength of a Value Function
 
-True strength is how often a network wins when it plays. Every network plays with the same procedure: at each decision it keeps the 10 best candidates by a quick heuristic score, looks one move ahead on each (averaging over 4 samples of hidden cards and dice when chance is involved), reads the value network on the resulting position, drops moves that visibly lose on the spot, and plays the highest-valued candidate.
+To measure true strength we make the networks play. Every network is turned into a player in the same way: at each decision it shortlists the 10 most promising candidates using the strong heuristic's quick score, simulates each one step ahead (averaging over a few samples of hidden cards and dice when chance is involved), and asks the value network to score the resulting positions. Moves that are seen to lose immediately are discarded, and the highest scoring remaining move is played.
 
-In the tournament, every data recipe plays every other data recipe (each of its five networks against each of the other's five), the networks of other sizes play five of the recipes, and every network plays the strong heuristic player, which is the fixed zero point. This makes 67,500 games. Each game seed (deal and dice) is played twice with the sides swapped, and the same seeds recur across all pairs. This not only aids reproducibility but also accounts for game luck in a controlled manner.
+Every data recipe plays every other data recipe, with each of the five networks of one recipe facing each of the five networks of the other. The networks of different sizes play five of the recipes, and every network also plays the strong heuristic player, which acts as a fixed reference point. Each game seed, which fixes the deal and the dice, is played twice with the two sides swapped, and the same seeds are reused across all pairings. Altogether this makes up 67,500 games.
 
-We summarise the results as <b>Elo</b> ratings fitted with a Bradley–Terry model. Only differences matter: a network 100 Elo above another scores about 64% against it. 95% confidence intervals come from a two-level bootstrap that resamples both games and training seeds, so they cover the luck of the games and the luck of training. The game design, statistics and decision rules were written down, and their SHA-256 fingerprint logged, before the first game was played.
+From these results we fit Elo ratings using a Bradley-Terry model. Only the differences between ratings are meaningful; for example a network rated 100 Elo above another is expected to score about 64% against it. To get confidence intervals we use a bootstrap that resamples both the games and the training seeds, so the intervals reflect noise from gameplay as well as from training. The game design and the statistical analysis were written down and fingerprinted before any games were played.
 
 <figure style="margin:1.5rem 0; text-align:center;">
   <img src="{{ '/assets/img/elo-by-recipe.png' | relative_url }}" alt="Elo of value networks by training data recipe, relative to the strong heuristic player" style="max-width:100%; height:auto;">
@@ -60,16 +54,15 @@ We summarise the results as <b>Elo</b> ratings fitted with a Bradley–Terry mod
 
 ## Correlation Coefficients as a Measure of Metric Accuracy
 
-A metric is useful if it ranks networks in the same order as their Elo. We measure this with the <b>Spearman rank correlation</b>: $+1$ means the two orders agree completely, $0$ unrelated, $-1$ fully reversed. Every metric is signed so that $+1$ means it points the right way (for log-loss and regret, lower values should go with higher Elo).
+A cheap metric is only useful if it orders the networks the way their Elo does. To quantify this we use the Spearman rank correlation, which is $+1$ if the two orderings agree perfectly, $0$ if they are unrelated and $-1$ if one is the reverse of the other. We sign every metric so that $+1$ is always the desirable direction, for instance a lower log-loss is expected to go with a higher Elo.
 
-We compute it at two levels, which correspond to two different choices a practitioner makes:
+We compute the correlation at two levels, since they answer different practical questions:
+<ol>
+<li> <b>Between recipes:</b> using the 8 average values per recipe, which asks "which way of generating training data gives the best player?"</li>
+<li> <b>Within recipes:</b> using all 40 standard networks after subtracting the recipe average from both the metric and Elo, which asks "which of five training runs with the same recipe is the best?"</li>
+</ol>
 
-<ul>
-<li> <b>Between recipes:</b> the 8 recipe means, i.e. "which way of producing training data is best?"</li>
-<li> <b>Within recipes:</b> the 40 networks after subtracting each recipe's mean from both the metric and Elo, i.e. "which of five training runs of the same recipe is best?"</li>
-</ul>
-
-Because Elo is itself measured with noise, even a perfect metric cannot exceed a correlation of 1.00 between recipes and 0.96 within recipes. We call a metric <i>usable</i> at a level when the lower end of its 95% interval is above 0. As a third check, we test whether a metric predicts the strength of networks that differ in size or training length rather than in data.
+As Elo is itself measured with noise, even a perfect metric cannot reach a correlation of 1 at both levels; the ceiling is 1.00 between recipes and 0.96 within recipes. We consider a metric useful at a level only if the lower end of its 95% confidence interval stays above 0. Finally, we also check whether a metric can predict the strength of networks that differ in size or training length rather than in training data.
 
 ---
 [← Previous]({{ '/preprocessing/' | relative_url }}) | [Next →]({{ '/results/' | relative_url }})
