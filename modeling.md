@@ -39,13 +39,15 @@ We define two types of cheap metrics, both of which can be computed for a traine
 
 Both types are cheap. A classification metric takes about a second on a GPU, and per-move regret about a minute on one CPU core, compared to roughly 31 core-hours for a 2,000 game comparison between two networks.
 
+<img src="{{ '/assets/img/offline-metrics.png' | relative_url }}" alt="Classification based metrics (log-loss, AUC) and the decision based metric (per-move regret) illustrated" style="max-width:60%; height:auto;">
+
 ## Online Metric: Determining True Strength of a Value Function
 
 To measure true strength we make the networks play. Every network is turned into a player in the same way: at each decision it shortlists the 10 most promising candidates using the strong heuristic's quick score, simulates each one step ahead (averaging over a few samples of hidden cards and dice when chance is involved), and asks the value network to score the resulting positions. Moves that are seen to lose immediately are discarded, and the highest scoring remaining move is played.
 
 Every data recipe plays every other data recipe, with each of the five networks of one recipe facing each of the five networks of the other. The networks of different sizes play five of the recipes, and every network also plays the strong heuristic player, which acts as a fixed reference point. Each game seed, which fixes the deal and the dice, is played twice with the two sides swapped, and the same seeds are reused across all pairings. Altogether this makes up 67,500 games.
 
-From these results we fit Elo ratings using a Bradley-Terry model. Only the differences between ratings are meaningful; for example a network rated 100 Elo above another is expected to score about 64% against it. To get confidence intervals we use a bootstrap that resamples both the games and the training seeds, so the intervals reflect noise from gameplay as well as from training. The game design and the statistical analysis were written down and fingerprinted before any games were played.
+From these results we fit Elo ratings using a Bradley-Terry model. the scoring can be interpreted intuitively - a network rated 100 Elo above another is expected to score about 64% against it. To get confidence intervals we use a bootstrap that resamples both the games and the training seeds, so the intervals reflect noise from gameplay as well as from training. The game design and the statistical analysis were written down and fingerprinted before any games were played.
 
 <figure style="margin:1.5rem 0; text-align:center;">
   <img src="{{ '/assets/img/elo-by-recipe.png' | relative_url }}" alt="Elo of value networks by training data recipe, relative to the strong heuristic player" style="max-width:100%; height:auto;">
@@ -62,7 +64,6 @@ We compute the correlation at two levels, since they answer different practical 
 <li> <b>Within recipes:</b> using all 40 standard networks after subtracting the recipe average from both the metric and Elo, which asks "which of five training runs with the same recipe is the best?"</li>
 </ol>
 
-As Elo is itself measured with noise, even a perfect metric cannot reach a correlation of 1 at both levels; the ceiling is 1.00 between recipes and 0.96 within recipes. We consider a metric useful at a level only if the lower end of its 95% confidence interval stays above 0. Finally, we also check whether a metric can predict the strength of networks that differ in size or training length rather than in training data.
-
+We compute 95% confidence intervals for each metric, as the Elo score is noisy itself. We only consider a metric to show a signal when the lower end of its confidence interval is also above 0. Having thus quantified metric utility, we can now compare the performance of each metric when it comes to predicting player strength.  
 ---
 [← Previous]({{ '/preprocessing/' | relative_url }}) | [Next →]({{ '/results/' | relative_url }})
