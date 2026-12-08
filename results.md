@@ -14,7 +14,7 @@ The three key takeaways were that
 <li> <b>Measuring per-move regret against a played-out judge fixes that.</b> It does as well as the network reference on networks of the same size and also gets the direction right for networks of other sizes and training lengths, at a one-time cost of about 253 CPU core-hours.</li>
 </ol>
 
-## Key Findings & Evaluation
+## Detailed Findings & Evaluation
 
 **The strength scale.** Before looking at any metric, we need the "true" strength of each network. The 67,500 game tournament gave us the following Elo ratings, with the strong heuristic player fixed at 0. The five seeds of a recipe differ from each other by 16 to 51 Elo (standard deviation), so even networks trained in exactly the same way are not equally strong.
 
@@ -67,6 +67,16 @@ The table below summarises where each metric can and cannot be trusted. Which on
 In terms of cost, the classification metrics are the cheapest, at about a GPU-second per network. Per-move regret costs about a CPU core-minute per network after a one-time setup of around 10 core-hours, and the played-out judge adds a further 253 core-hours once, which is about eight 2,000 game comparisons. In other words the judge pays for itself if you need to compare more than around eight networks. Anything outside the ranges in the table, such as picking between the five seeds of one recipe, still has to be settled by playing games.
 
 There are also some limits to keep in mind. The 64×2, 32×2 and 6-epoch 128×2 results are single networks, so their intervals only include the luck of the games. The judge's within-recipe interval only just clears 0, and it already contains 0 if we halve the number of playouts. The judge also relies on the strong heuristic player finishing every playout, so it could inherit that player's mistakes. Finally, everything was measured in one game, with fully connected networks and a one-move look-ahead.
+
+### Key Insights
+
+Both types of offline metrics fail in some scenario because each measures a quantity that is correlated with, but is not, the actual playing strength.
+
+<ul>
+<li> <b>Classification based metrics measure the wrong kind of accuracy.</b> They quantify how well a network tells apart winning positions from losing ones, averaged over many positions from many games. During play, however, the choice is between candidates that lead to nearly the same position, so the differences that decide a move are tiny: the strongest networks lose only about 0.004 win probability per decision against the network reference, and the two best candidates differ by about 0.016 in the played-out judge. A network can be accurate on average and still order such near-ties badly, and which positions the held-out set contains decides which errors are counted at all.</li>
+<li> <b>Per-move regret against the network reference measures agreement with other networks.</b> It scores a network by how often it chooses what the 15 reference networks would choose, and all 15 are standard 512×2 networks. This leans against narrower networks that learn nearly the same function but choose differently at some decisions. On the decisions where the 128×2 and the "Strong full" networks disagree, the network reference prefers the 128×2 choice only 38% of the time, while the played-out judge prefers it 52% of the time.</li>
+<li> <b>Per-move regret against the played-out judge is the only metric that ordered networks correctly across recipes and sizes.</b> It is as weak as the network reference among the seeds of one recipe, and it overestimates the gaps between sizes. The judge is also not the ground truth, since the strong heuristic player finishes every playout and it could inherit that player's mistakes. It is also not free to build, as it costs about 253 core-hours once, but after that every network is scored in under a minute, far cheaper than playing games.</li>
+</ul>
 
 ---
 
