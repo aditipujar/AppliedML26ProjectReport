@@ -50,4 +50,4 @@ process, but you absolutely have to establish their reliability in the actual us
 
 ---
 
-[← Previous]({{ '/results/' | relative_url }}) | [Next →]({{ '/references/' | relative_url }})
+[← Previous]({{ '/results/' | relative_url }}) | [Next →]({{ '/future-work/' | relative_url }})

@@ -28,13 +28,11 @@ target values in 32-bit floating-point precision.
 As with any dataset, we needed to normalize and standardize the data before training neural
 networks. We standardized input features using each feature's mean and standard deviation. This
 reduced differences in numerical scale between features and improved input conditioning during
-gradient-based optimization. Equation 1 below shows this, where xij represents feature j at position
-i, and µj and σj represent the training mean and standard deviation of the corresponding feature.
+gradient-based optimization. The equation below shows this, where $x_{ij}$ represents feature $j$ at position
+$i$, and $\mu_j$ and $\sigma_j$ represent the training mean and standard deviation of the corresponding feature.
 
 
 $$ 𝑥_{𝑖𝑗̃} = \frac{𝑥_{𝑖𝑗}−𝜇_𝑗}{𝜎_𝑗 +10^{−3}}$$
-
-Equation 1: Feature Standardization Eqn.
 
 We applied the same normalization parameters to the held-out datasets and retained them for
 inference. This ensured consistent preprocessing without incorporating information from the held-
